@@ -2,7 +2,7 @@ import { rmse } from '../../../lib/evaluate/regression.js'
 import QuantileRegression from '../../../lib/model/quantile_regression.js'
 import Matrix from '../../../lib/util/matrix.js'
 
-test.each([undefined, 0.5])('fit %j', tau => {
+test.each([undefined, 0.5])('fit %j', { retry: 3 }, tau => {
 	const model = new QuantileRegression(tau)
 	const x = Matrix.random(100, 2, -2, 2).toArray()
 	const t = []

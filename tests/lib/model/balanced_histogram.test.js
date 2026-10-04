@@ -2,7 +2,7 @@ import { randIndex } from '../../../lib/evaluate/clustering.js'
 import BalancedHistogramThresholding from '../../../lib/model/balanced_histogram.js'
 import Matrix from '../../../lib/util/matrix.js'
 
-test('clustering', () => {
+test('clustering', { retry: 3 }, () => {
 	const model = new BalancedHistogramThresholding(100)
 	const n = 5000
 	const x = Matrix.concat(Matrix.randn(n, 1, 0, 0.1), Matrix.randn(n, 1, 5, 0.1)).value

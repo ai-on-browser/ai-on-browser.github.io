@@ -32,7 +32,7 @@ describe('anomaly detection', () => {
 		const calcButton = buttons.locator('input[value=Calculate]')
 		await calcButton.dispatchEvent('click')
 
-		const svg = await page.locator('#plot-area svg')
+		const svg = page.locator('#plot-area svg')
 		const circles = svg.locator('.tile circle')
 		await expect(circles.count()).resolves.toBeGreaterThan(0)
 	})

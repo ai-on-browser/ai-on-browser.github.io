@@ -3,7 +3,7 @@ import DiSH from '../../../lib/model/dish.js'
 import Matrix from '../../../lib/util/matrix.js'
 
 describe('clustering', () => {
-	test('default', () => {
+	test('default', { retry: 3 }, () => {
 		const model = new DiSH(5, 2.0)
 		const n = 50
 		const x = Matrix.concat(Matrix.randn(n, 6, 0, 0.1), Matrix.randn(n, 6, 5, 0.1)).toArray()

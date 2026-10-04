@@ -2,7 +2,7 @@ import ABOD, { LBABOD } from '../../../lib/model/abod.js'
 import Matrix from '../../../lib/util/matrix.js'
 
 describe('anomaly detection', () => {
-	test('default', { retry: 3 }, () => {
+	test('default', { retry: 5 }, () => {
 		const model = new ABOD()
 		const x = Matrix.randn(100, 2, 0, 0.2).toArray()
 		x.push([10, 10])

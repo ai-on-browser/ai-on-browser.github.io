@@ -25,7 +25,6 @@ describe('dimensionality reduction', () => {
 
 		const method = buttons.locator('select:nth-of-type(1)')
 		await expect(method.inputValue()).resolves.toBe('rbf')
-		await buttons.locator('input')
 		const inputs = await buttons.locator('input').all()
 		const s = inputs[0]
 		await expect(s.inputValue()).resolves.toBe('1')

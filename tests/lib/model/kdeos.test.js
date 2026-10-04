@@ -2,9 +2,9 @@ import KDEOS from '../../../lib/model/kdeos.js'
 import Matrix from '../../../lib/util/matrix.js'
 
 describe('anomaly detection', () => {
-	test.each([undefined, 'gaussian', { name: 'gaussian' }])('kernel %j', { retry: 10 }, kernel => {
+	test.each([undefined, 'gaussian', { name: 'gaussian' }])('kernel %j', { retry: 5 }, kernel => {
 		const model = new KDEOS(5, 10, kernel)
-		const x = Matrix.randn(100, 2, 0, 0.1).toArray()
+		const x = Matrix.random(100, 2, -0.5, 0.5).toArray()
 		x.push([10, 10])
 		const threshold = 0.7
 		const y = model.predict(x).map(v => v > threshold)

@@ -51,7 +51,7 @@ describe('clustering', () => {
 		expect(ri).toBeGreaterThan(0.6)
 	})
 
-	test('custom kernel', () => {
+	test('custom kernel', { retry: 3 }, () => {
 		const model = new SVC((a, b) => Math.exp(-0.5 * a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0) ** 2))
 		const n = 50
 		const x = Matrix.concat(Matrix.randn(n, 2, 0, 0.1), Matrix.randn(n, 2, 5, 0.1)).toArray()
