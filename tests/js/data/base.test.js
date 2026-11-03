@@ -1,5 +1,6 @@
+// @vitest-environment happy-dom
 import { BaseData, EmptyData, FixData, MultiDimensionalData } from '../../../js/data/base.js'
-import manager from '../helper/manager.js'
+import createManager from '../helper/manager.js'
 
 describe('BaseData', () => {
 	test('constructor', () => {
@@ -181,7 +182,7 @@ describe('BaseData', () => {
 	})
 
 	test('terminate', () => {
-		const data = new BaseData(manager)
+		const data = new BaseData(createManager())
 
 		expect(() => data.terminate()).not.toThrow()
 	})
@@ -284,7 +285,7 @@ describe('EmptyData', () => {
 	})
 
 	test('terminate', () => {
-		const data = new EmptyData(manager)
+		const data = new EmptyData(createManager())
 
 		expect(() => data.terminate()).not.toThrow()
 	})
@@ -393,14 +394,14 @@ describe('MultiDimensionalData', () => {
 	})
 
 	test('terminate', () => {
-		const data = new MultiDimensionalData(manager)
+		const data = new MultiDimensionalData(createManager())
 
 		expect(() => data.terminate()).not.toThrow()
 	})
 
 	describe('setArray', () => {
 		test('no info', () => {
-			const data = new MultiDimensionalData(manager)
+			const data = new MultiDimensionalData(createManager())
 			data.setArray(
 				[
 					[1, 'val1'],
@@ -422,7 +423,7 @@ describe('MultiDimensionalData', () => {
 		})
 
 		test('numeric output', () => {
-			const data = new MultiDimensionalData(manager)
+			const data = new MultiDimensionalData(createManager())
 			data.setArray(
 				[
 					[1, 1, 'val1', 'a', 0.1],
@@ -454,7 +455,7 @@ describe('MultiDimensionalData', () => {
 		})
 
 		test('categorical output', () => {
-			const data = new MultiDimensionalData(manager)
+			const data = new MultiDimensionalData(createManager())
 			data.setArray(
 				[
 					[1, 'a'],
@@ -472,7 +473,7 @@ describe('MultiDimensionalData', () => {
 		})
 
 		test('categorical with labeled output', () => {
-			const data = new MultiDimensionalData(manager)
+			const data = new MultiDimensionalData(createManager())
 			data.setArray(
 				[
 					[1, 'a'],
@@ -584,7 +585,7 @@ describe('FixData', () => {
 	})
 
 	test('terminate', () => {
-		const data = new FixData(manager)
+		const data = new FixData(createManager())
 
 		expect(() => data.terminate()).not.toThrow()
 	})
