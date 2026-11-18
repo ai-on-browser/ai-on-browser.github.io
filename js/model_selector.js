@@ -567,6 +567,7 @@ const AIMethods = [
 			{ value: 'lof', title: 'LOF' },
 			{ value: 'cof', title: 'COF' },
 			{ value: 'sst', title: 'SST' },
+			{ value: 'page_hinkley', title: 'Page Hinkley' },
 			{ value: 'kliep', title: 'KLIEP' },
 			{ value: 'lsif', title: 'LSIF' },
 			{ value: 'ulsif', title: 'uLSIF' },
