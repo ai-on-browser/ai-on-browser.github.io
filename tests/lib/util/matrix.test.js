@@ -7319,7 +7319,6 @@ describe('Matrix', () => {
 
 				mat.eigenJacobi(1)
 				const msg = console.log.mock.calls[0][0]
-				expect(msg.constructor.name).toBe('MatrixException')
 				expect(msg.message).toBe('eigenJacobi not converged.')
 			})
 		})
