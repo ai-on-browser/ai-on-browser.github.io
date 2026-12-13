@@ -168,9 +168,9 @@ for (let i = 0; i < n; i++) {
 
 | type | model |
 | ---- | ----- |
-| classification | Binary ensemble, Probability based, RANSAC, AdaBoost, Gradient boosting |
+| classification | Binary ensemble, Probability based, RANSAC, Bagging, AdaBoost, Gradient boosting |
 | semi-supervised classification | Self-training, Co-training |
-| regression | RANSAC |
+| regression | RANSAC, Bagging |
 | change point detection | Squared-loss Mutual information |
 
 ## Datas
