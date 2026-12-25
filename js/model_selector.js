@@ -470,6 +470,7 @@ const AIMethods = [
 	{
 		group: 'FS',
 		methods: [
+			{ value: 'variance_threshold', title: 'Variance Threshold' },
 			{ value: 'mutual_information', title: 'Mutual Information' },
 			{ value: 'relief', title: 'Relief-E / Relief-F' },
 			{ value: 'ridge', title: 'Ridge' },
