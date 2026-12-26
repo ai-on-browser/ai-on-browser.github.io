@@ -19,9 +19,9 @@ describe('smoothing', () => {
 		const methodMenu = page.locator('#ml_selector #method_menu')
 		const buttons = methodMenu.locator('.buttons')
 
-		const k = await buttons.locator('input:nth-of-type(1)')
+		const k = buttons.locator('input:nth-of-type(1)')
 		await expect(k.inputValue()).resolves.toBe('5')
-		const a = await buttons.locator('input:nth-of-type(2)')
+		const a = buttons.locator('input:nth-of-type(2)')
 		await expect(a.inputValue()).resolves.toBe('0.7')
 	})
 

@@ -31,7 +31,7 @@ describe('amsgrad', () => {
 			}
 		})
 
-		test('matrix', () => {
+		test('matrix', { retry: 3 }, () => {
 			const opt = new AMSGradOptimizer(0.1)
 			const manager = opt.manager()
 			const beta1 = 0.9

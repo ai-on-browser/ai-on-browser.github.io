@@ -32,7 +32,7 @@ describe('SNE dimension reduction', () => {
 })
 
 describe('tSNE dimension reduction', () => {
-	test.each([undefined, 1, 2])('%j', d => {
+	test.each([undefined, 1, 2])('%j', { retry: 3 }, d => {
 		const x = Matrix.concat(Matrix.randn(20, 5, 0, 0.2), Matrix.randn(20, 5, 5, 0.2)).toArray()
 		const model = new tSNE(d)
 

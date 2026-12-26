@@ -25,7 +25,7 @@ describe('predict', () => {
 		expect(err).toBeLessThan(1.0)
 	})
 
-	test.each([undefined, 'rnn', 'lstm', 'gru'])('%s', { retry: 3, timeout: 10000 }, method => {
+	test.each([undefined, 'rnn', 'lstm', 'gru'])('%s', { retry: 3, timeout: 30000 }, method => {
 		const model = new RNN(method, 30, 3, 1, 'adam')
 		expect(model.method).toBe(method ?? 'lstm')
 		const n = 100

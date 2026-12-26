@@ -33,7 +33,7 @@ describe('change point detection', () => {
 		await calcButton.dispatchEvent('click')
 
 		const svg = page.locator('#plot-area svg')
-		const lines = await svg.locator('.tile-render line')
+		const lines = svg.locator('.tile-render line')
 		await expect(lines.count()).resolves.toBeGreaterThan(0)
 	})
 })

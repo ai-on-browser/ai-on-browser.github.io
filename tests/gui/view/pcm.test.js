@@ -19,7 +19,7 @@ describe('clustering', () => {
 		const methodMenu = page.locator('#ml_selector #method_menu')
 		const buttons = methodMenu.locator('.buttons')
 
-		const m = await buttons.locator('input:nth-of-type(1)')
+		const m = buttons.locator('input:nth-of-type(1)')
 		await expect(m.inputValue()).resolves.toBe('2')
 	})
 

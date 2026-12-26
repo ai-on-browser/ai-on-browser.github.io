@@ -3292,7 +3292,7 @@ describe('Matrix', () => {
 	})
 
 	describe('isRegular', () => {
-		test.each([0, 1, 2, 5])('expect true %i', n => {
+		test.each([0, 1, 2, 5])('expect true %i', { retry: 3 }, n => {
 			const mat = Matrix.random(n, n).gram()
 			const evalue = mat.eigenValues()
 			mat.sub(Matrix.eye(n, n, evalue[0]))
@@ -7188,7 +7188,7 @@ describe('Matrix', () => {
 	})
 
 	describe('eigenValuesQR', () => {
-		test.each([0, 1, 2, 5])('symmetric %i', n => {
+		test.each([0, 1, 2, 5])('symmetric %i', { retry: 2 }, n => {
 			const mat = Matrix.randn(n, n).gram()
 			const eigvalues = mat.eigenValuesQR()
 

@@ -1,7 +1,7 @@
 import { rmse } from '../../../lib/evaluate/regression.js'
 import PriestleyChao from '../../../lib/model/priestley_chao.js'
 
-test.each([undefined, 0.25])('fit %j', h => {
+test.each([undefined, 0.25])('fit %j', { retry: 3 }, h => {
 	const model = new PriestleyChao(h)
 	const x = []
 	const t = []

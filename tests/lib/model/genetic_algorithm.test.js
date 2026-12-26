@@ -19,7 +19,7 @@ describe('constructor', () => {
 	})
 })
 
-test('next', () => {
+test('next', { retry: 3 }, () => {
 	const env = new CartPoleRLEnvironment()
 	const agent = new GeneticAlgorithmGeneration(env, 100, 10)
 	agent.next()

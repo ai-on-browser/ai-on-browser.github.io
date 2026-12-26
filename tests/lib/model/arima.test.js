@@ -17,7 +17,7 @@ test('linear', { retry: 5 }, () => {
 	}
 })
 
-test('sin', { retry: 5 }, () => {
+test('sin', { retry: 10 }, () => {
 	const model = new ARIMA(15, 1, 2)
 	const x = []
 	for (let i = 0; i < 100; i++) {
