@@ -1,8 +1,9 @@
+// @vitest-environment happy-dom
 import * as fs from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
 import TitanicData from '../../../js/data/titanic.js'
-import manager from '../helper/manager.js'
+import createManager from '../helper/manager.js'
 
 const filepath = path.dirname(url.fileURLToPath(import.meta.url))
 
@@ -33,28 +34,28 @@ describe('TitanicData', () => {
 	})
 
 	test('constructor', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data._x).toHaveLength(1309)
 	})
 
 	test('avail task', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.availTask).toEqual(['RC'])
 	})
 
 	test('dimension', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.dimension).toBe(14)
 	})
 
 	test('domain', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.domain).toEqual([
@@ -76,28 +77,28 @@ describe('TitanicData', () => {
 	})
 
 	test('range', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.range).toEqual([Infinity, -Infinity])
 	})
 
 	test('indexRange', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.indexRange).toEqual([Infinity, -Infinity])
 	})
 
 	test('length', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.length).toBe(1309)
 	})
 
 	test('columnNames', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.columnNames).toEqual([
@@ -119,70 +120,70 @@ describe('TitanicData', () => {
 	})
 
 	test('inputCategoryNames', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.inputCategoryNames).toHaveLength(14)
 	})
 
 	test('x', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.x).toHaveLength(1309)
 	})
 
 	test('originalX', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.originalX).toHaveLength(1309)
 	})
 
 	test('outputCategoryNames', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.outputCategoryNames).toBeNull()
 	})
 
 	test('y', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.y).toEqual([])
 	})
 
 	test('originalY', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.originalY).toEqual([])
 	})
 
 	test('index', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.index).toBeNull()
 	})
 
 	test('labels', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.labels).toEqual([])
 	})
 
 	test('get params', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(data.params).toEqual({})
 	})
 
 	test('terminate', async () => {
-		const data = new TitanicData(manager)
+		const data = new TitanicData(createManager())
 		await waitReadyData(data)
 
 		expect(() => data.terminate()).not.toThrow()

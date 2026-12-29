@@ -1,5 +1,6 @@
+// @vitest-environment happy-dom
 import AirPassengerData from '../../../js/data/air.js'
-import manager from '../helper/manager.js'
+import createManager from '../helper/manager.js'
 
 describe('AirPassengerData', () => {
 	const airdata = [
@@ -113,7 +114,7 @@ describe('AirPassengerData', () => {
 	})
 
 	test('terminate', () => {
-		const data = new AirPassengerData(manager)
+		const data = new AirPassengerData(createManager())
 
 		expect(() => data.terminate()).not.toThrow()
 	})
