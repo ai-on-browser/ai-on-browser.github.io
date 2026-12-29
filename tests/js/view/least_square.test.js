@@ -36,7 +36,7 @@ describe('LeastSquareView', () => {
 				[1, 0],
 				[2, 2],
 			],
-			trainOutput: [0, 0, 1],
+			trainOutput: [[0], [0], [1]],
 			testInput: () => [[0, 1]],
 			testResult: resolve,
 		})

@@ -37,7 +37,7 @@ export default ({ task, trainInput, trainOutput, testInput = () => [[0, 0]], tes
 			},
 			get svg() {
 				if (!svgElm) {
-					svgElm = document.createElement('svg')
+					svgElm = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
 				}
 				return svgElm
 			},
