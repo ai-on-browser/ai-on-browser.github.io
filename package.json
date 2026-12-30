@@ -1,6 +1,6 @@
 {
   "name": "@ai-on-browser/data-analysis-models",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "Data analysis model package without any dependencies",
   "type": "module",
   "main": "./lib/index.js",
@@ -65,6 +65,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^62.8.0",
     "globals": "^17.4.0",
+    "happy-dom": "^21.0.4",
     "istanbul-reports": "^3.2.0",
     "onnxruntime-web": "^1.24.3",
     "playwright": "^1.58.2",
