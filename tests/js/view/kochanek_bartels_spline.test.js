@@ -6,7 +6,7 @@ describe('kochanekBartelsSplineView', () => {
 	test('interpolation', async () => {
 		const { promise, resolve } = Promise.withResolvers()
 		const mng = createManager({
-			task: 'RG',
+			task: 'IN',
 			trainInput: [[0], [1], [2]],
 			trainOutput: [[0], [1], [2]],
 			testInput: () => [[0]],
