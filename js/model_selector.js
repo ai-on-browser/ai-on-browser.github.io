@@ -367,6 +367,7 @@ const AIMethods = [
 			{ value: 'cubic_interpolation', title: 'Cubic' },
 			{ value: 'cubic_hermite_spline', title: 'Cubic Hermite' },
 			{ value: 'catmull_rom', title: 'Catmull Rom' },
+			{ value: 'kochanek_bartels_spline', title: 'Kochanek Bartels' },
 			{ value: 'polynomial_interpolation', title: 'Polynomial' },
 			{ value: 'lagrange', title: 'Lagrange' },
 			{ value: 'trigonometric_interpolation', title: 'Trigonometric' },
