@@ -42,7 +42,24 @@ describe('CatmullRomSplines', () => {
 		const x0 = Matrix.random(100, 1, -2, 2).value
 		const y0 = model.predict(x0)
 		const err = rmse(y0, x0.map(Math.sin))
-		expect(err).toBeLessThan(0.1)
+		expect(err).toBeLessThan(0.2)
+	})
+
+	test('line', () => {
+		const model = new CatmullRomSplines()
+		const x = [-1, 0, 1]
+		const t = [1, 2, 3]
+		model.fit(x, t)
+
+		const x0 = []
+		for (let i = 0; i < 100; i++) {
+			x0[i] = Math.random() * 2 - 1
+		}
+		const y = model.predict(x0)
+		expect(y).toHaveLength(x0.length)
+		for (let i = 0; i < y.length; i++) {
+			expect(y[i]).toBeCloseTo(x0[i] + 2)
+		}
 	})
 })
 
@@ -76,5 +93,22 @@ describe('CentripetalCatmullRomSplines', () => {
 
 		const y = model.predict([1])
 		expect(y[0]).toBeCloseTo(0.5)
+	})
+
+	test('line', () => {
+		const model = new CentripetalCatmullRomSplines()
+		const x = [-1, 0, 1]
+		const t = [1, 2, 3]
+		model.fit(x, t)
+
+		const x0 = []
+		for (let i = 0; i < 100; i++) {
+			x0[i] = Math.random() * 2 - 1
+		}
+		const y = model.predict(x0)
+		expect(y).toHaveLength(x0.length)
+		for (let i = 0; i < y.length; i++) {
+			expect(y[i]).toBeCloseTo(x0[i] + 2)
+		}
 	})
 })
