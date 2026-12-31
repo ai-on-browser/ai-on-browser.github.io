@@ -58,12 +58,12 @@ describe('interpolation', () => {
 		}
 	})
 
-	test('negative', () => {
+	test.each([true, false])('negative %j', modify => {
 		const x = [0, 1, 2, 3, 4, 5]
 		const t = [0, 1, 0, 2, 1, 3]
-		const model1 = new AkimaInterpolation()
+		const model1 = new AkimaInterpolation(modify)
 		model1.fit(x, t)
-		const model2 = new AkimaInterpolation()
+		const model2 = new AkimaInterpolation(modify)
 		model2.fit(
 			x.map(v => -v),
 			t
