@@ -57,4 +57,26 @@ describe('interpolation', () => {
 			expect(y[i]).toBeCloseTo(1)
 		}
 	})
+
+	test('negative', () => {
+		const x = [0, 1, 2, 3, 4, 5]
+		const t = [0, 1, 0, 2, 1, 3]
+		const model1 = new AkimaInterpolation()
+		model1.fit(x, t)
+		const model2 = new AkimaInterpolation()
+		model2.fit(
+			x.map(v => -v),
+			t
+		)
+
+		const x0 = []
+		for (let i = 0; i < 100; i++) {
+			x0[i] = Math.random() * 5
+		}
+		const y1 = model1.predict(x0)
+		const y2 = model2.predict(x0.map(v => -v))
+		for (let i = 0; i < y1.length; i++) {
+			expect(y1[i]).toBeCloseTo(y2[i])
+		}
+	})
 })
