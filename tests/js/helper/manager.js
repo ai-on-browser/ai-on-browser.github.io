@@ -1,4 +1,4 @@
-// happy-domは、innerTextに数値などの文字列以外を代入すると例外になる
+// happy-dom throws an exception when a non-string value like a number is assigned to innerText
 const { get, set } = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'innerText')
 Object.defineProperty(HTMLElement.prototype, 'innerText', {
 	configurable: true,
