@@ -1,6 +1,18 @@
+// happy-dom throws an exception when a non-string value like a number is assigned to innerText
+const { get, set } = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'innerText')
+Object.defineProperty(HTMLElement.prototype, 'innerText', {
+	configurable: true,
+	get,
+	set(value) {
+		set.call(this, String(value ?? ''))
+	},
+})
+
 export default ({ task, trainInput, trainOutput, testInput = () => [[0, 0]], testResult = () => {} } = {}) => {
 	let mlElm = null
 	let dataElm = null
+	let taskElm = null
+	const renderElm = {}
 	let svgElm = null
 
 	const manager = {
@@ -14,6 +26,14 @@ export default ({ task, trainInput, trainOutput, testInput = () => [[0, 0]], tes
 					return dataElm
 				},
 			},
+			task: {
+				get configElement() {
+					if (!taskElm) {
+						taskElm = document.createElement('div')
+					}
+					return taskElm
+				},
+			},
 			ml: {
 				configElement: {
 					node: () => {
@@ -22,6 +42,12 @@ export default ({ task, trainInput, trainOutput, testInput = () => [[0, 0]], tes
 						}
 						return mlElm
 					},
+				},
+			},
+			render: {
+				addItem: name => {
+					renderElm[name] = document.createElement('div')
+					return renderElm[name]
 				},
 			},
 		},

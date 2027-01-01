@@ -26,6 +26,7 @@ export default class AIManager {
 		this._terminateFunction = []
 
 		this._emitter = new EventEmitter()
+		this._modelCounter = 0
 	}
 
 	get platform() {
@@ -152,6 +153,7 @@ export default class AIManager {
 	}
 
 	async setModel(model) {
+		const mc = ++this._modelCounter
 		for (const t of this._terminateFunction) {
 			t()
 		}
@@ -163,6 +165,9 @@ export default class AIManager {
 		} else if (!loadedModel[model]) {
 			const obj = await import(`./view/${model}.js`)
 			loadedModel[model] = obj.default
+		}
+		if (mc !== this._modelCounter || this.platform == null) {
+			return
 		}
 		try {
 			const tf = loadedModel[model](this.platform)
