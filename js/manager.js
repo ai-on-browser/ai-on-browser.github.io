@@ -166,7 +166,7 @@ export default class AIManager {
 			const obj = await import(`./view/${model}.js`)
 			loadedModel[model] = obj.default
 		}
-		if (mc !== this._modelCounter) {
+		if (mc !== this._modelCounter || this.platform == null) {
 			return
 		}
 		try {

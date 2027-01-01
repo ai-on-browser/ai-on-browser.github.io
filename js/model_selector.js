@@ -1096,7 +1096,6 @@ app.component('model-selector', {
 			return title
 		},
 		ready() {
-			const mlModel = this.mlModel
 			const mlelem = document.querySelector('#method_menu')
 			mlelem.querySelector('.buttons').replaceChildren()
 			mlelem.querySelector('.draft').classList.add('hide')
@@ -1106,6 +1105,7 @@ app.component('model-selector', {
 			mlelem.querySelector('.reference-content').classList.add('hide')
 
 			const readyModel = () => {
+				const mlModel = this.mlModel
 				if (!mlModel) {
 					ai_manager.setModel('')
 					return
