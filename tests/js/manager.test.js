@@ -3,12 +3,12 @@ import createManager from './helper/manager.js'
 
 let AIManager
 beforeEach(async () => {
-    // Import dynamically to reset inner loaded modules
-    AIManager = (await import('../../js/manager.js')).default
+	// Import dynamically to reset inner loaded modules
+	AIManager = (await import('../../js/manager.js')).default
 })
 
 afterEach(() => {
-    vi.resetModules() 
+	vi.resetModules()
 })
 
 describe('setModel', () => {
